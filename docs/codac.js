@@ -172,14 +172,21 @@ document.querySelectorAll(".ptabs a, a.qlink").forEach(a => a.addEventListener("
   requestAnimationFrame(tick);
 })();
 
-// ---- how it works (motion, insertion): the animation plays on its own; "next" / "previous" jump to the next / previous step
+// ---- how it works (motion, insertion): the animation plays once and holds its last frame; "next" / "previous" jump to the
+// next / previous step, "replay" starts it again
 document.querySelectorAll(".steps").forEach(box => {
   const v = box.previousElementSibling, steps = box.dataset.steps.split(";").map(x => x.split("|")), ts = steps.map(x => +x[0]);
-  box.innerHTML = `<a class="prev">&lsaquo; previous</a><span class="now"></span><a class="next">next &rsaquo;</a>`;
+  box.innerHTML = `<a class="prev">&lsaquo; previous</a><span class="now"></span><a class="next">next &rsaquo;</a><a class="replay">replay</a>`;
   const at = () => { let i = 0; ts.forEach((t, k) => { if (v.currentTime >= t) i = k; }); return i; };
-  const go = i => { v.currentTime = ts[(i + ts.length) % ts.length]; v.play().catch(() => {}); };
+  const go = i => { v.currentTime = ts[Math.max(0, i)]; v.play().catch(() => {}); };
   box.querySelector(".prev").onclick = () => go(v.currentTime - ts[at()] > 1.5 ? at() : at() - 1);   // like a music player
-  box.querySelector(".next").onclick = () => go(at() + 1);
-  const tick = () => { const i = at(); box.querySelector(".now").textContent = `Step ${i + 1} of ${ts.length}: ${steps[i][1]}`; requestAnimationFrame(tick); };
+  box.querySelector(".next").onclick = () => { if (at() < ts.length - 1) go(at() + 1); };
+  box.querySelector(".replay").onclick = () => go(0);
+  const tick = () => {
+    const i = at(); box.querySelector(".now").textContent = `Step ${i + 1} of ${ts.length}: ${steps[i][1]}`;
+    box.querySelector(".next").style.visibility = i < ts.length - 1 ? "" : "hidden";
+    box.querySelector(".replay").style.display = v.ended ? "" : "none";
+    requestAnimationFrame(tick);
+  };
   requestAnimationFrame(tick);
 });
