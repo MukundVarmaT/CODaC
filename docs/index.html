@@ -47,13 +47,13 @@
                         <li>
                             <a href="https://github.com/MukundVarmaT/CODaC">
                                 <image src="assets/icons/github.png" height="80px">
-                                <h4><strong>Code</strong></h4>
+                                <h4><strong>Code</strong><br><small>coming soon</small></h4>
                             </a>
                         </li>
                         <li>
                             <a href="#"><!-- TODO dataset link -->
                                 <i class="fa fa-database"></i>
-                                <h4><strong>Dataset</strong></h4>
+                                <h4><strong>Dataset</strong><br><small>coming soon</small></h4>
                             </a>
                         </li>
                     </ul>
@@ -168,54 +168,27 @@
                         <li><a href="#q-ins">Insertion</a></li>
                     </ul>
                     <div class="tpane qpane" id="q-motion">
-                        <div class="row">
-                            <div class="col-md-8">
-                                <table class="table table-condensed res">
-                                    <thead>
-                                        <tr><th rowspan="2">Method</th><th colspan="3">SAM3 and ViPE</th><th colspan="3">VGGT-Omega and CoTracker3</th><th rowspan="2">FVD&darr;</th></tr>
-                                        <tr><th>Rot&deg;&darr;</th><th>Trans%&darr;</th><th>Obj%&darr;</th><th>Rot&deg;&darr;</th><th>Trans%&darr;</th><th>Obj%&darr;</th></tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td>ATI</td><td>0.84</td><td>2.65</td><td>7.8</td><td>0.84</td><td>2.54</td><td>7.6</td><td>134</td></tr>
-                                        <tr><td>Wan-Move</td><td>1.10</td><td>3.01</td><td>9.1</td><td>0.98</td><td>2.76</td><td>8.8</td><td>127</td></tr>
-                                        <tr><td>VerseCrafter</td><td>0.62</td><td>1.86</td><td>10.9</td><td>0.52</td><td>1.81</td><td>10.1</td><td>172</td></tr>
-                                        <tr><td>SymphoMotion</td><td>0.60</td><td>4.08</td><td>14.3</td><td>0.61</td><td>3.93</td><td>12.2</td><td>167</td></tr>
-                                        <tr class="ours"><td>CODaC (Wan2.1-14B)</td><td>0.60</td><td>1.81</td><td>7.6</td><td>0.53</td><td>1.81</td><td>6.8</td><td>99</td></tr>
-                                        <tr class="ours"><td><b>CODaC (Cosmos3-Nano)</b></td><td><b>0.31</b></td><td><b>1.59</b></td><td><b>4.9</b></td><td><b>0.34</b></td><td><b>1.55</b></td><td><b>5.0</b></td><td><b>87</b></td></tr>
-                                    </tbody>
-                                </table>
-                                <div class="tcap">Camera and object trajectories recovered from the generated videos by two
-                                    independent pipelines, in metric scale (no alignment to the target).</div>
-                            </div>
-                            <div class="col-md-4">
-                                <table class="table table-condensed res">
-                                    <thead>
-                                        <tr><th rowspan="2">CODaC vs.</th><th colspan="3">User study</th></tr>
-                                        <tr><th>Path</th><th>Motion</th><th>Realism</th></tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td>ATI</td><td>97</td><td>96</td><td>93</td></tr>
-                                        <tr><td>Wan-Move</td><td>88</td><td>98</td><td>97</td></tr>
-                                        <tr><td>VerseCrafter</td><td>93</td><td>82</td><td>82</td></tr>
-                                        <tr><td>SymphoMotion</td><td>100</td><td>98</td><td>95</td></tr>
-                                        <tr class="ours"><td><b>Overall</b></td><td><b>95</b></td><td><b>95</b></td><td><b>94</b></td></tr>
-                                    </tbody>
-                                </table>
-                                <div class="tcap">% of non-tied votes preferring CODaC.</div>
-                            </div>
+                        <div class="qblock">
+                            <p class="qcap"><b>Trajectory accuracy.</b> Camera and object trajectories recovered from the generated videos, in metric scale
+                                (no alignment to the target); lower is better.</p>
+                            <div class="pills" id="pills-metric"></div>
+                            <div class="pills pills-sub" id="pills-pipe"></div>
+                            <div id="chart-metrics" class="chart"></div>
+                        </div>
+                        <div class="qblock">
+                            <p class="qcap"><b>User study.</b> % of decisive votes preferring CODaC over each method; dashed line: no preference.</p>
+                            <div class="pills" id="pills-study"></div>
+                            <div id="chart-study" class="chart"></div>
                         </div>
                     </div>
                     <div class="tpane qpane" id="q-ins" style="display:none">
-                        <div class="row">
-                            <div class="col-md-6 col-md-offset-3">
-                                <table class="table table-condensed res">
-                                    <thead>
-                                        <tr><th></th><th>Path</th><th>Ref. match</th><th>Realism</th><th>Preferred over PISCO</th></tr>
-                                    </thead>
-                                    <tbody><tr class="ours"><td>CODaC</td><td>99</td><td>100</td><td>95</td><td>99</td></tr></tbody>
-                                </table>
-                                <div class="tcap text-center">User study: % rated &ldquo;yes&rdquo; or &ldquo;partly&rdquo;, and % of non-tied votes preferring CODaC over PISCO.</div>
-                            </div>
+                        <div class="qblock">
+                            <p class="qcap"><b>User study.</b> % of ratings &ldquo;yes&rdquo; or &ldquo;partly&rdquo; for each question, and % of decisive votes
+                                preferring CODaC over PISCO.</p>
+                            <table class="table table-condensed res">
+                                <thead><tr><th></th><th>Path</th><th>Reference match</th><th>Realism</th><th>Preferred over PISCO</th></tr></thead>
+                                <tbody><tr class="ours"><td>CODaC</td><td>99%</td><td>100%</td><td>95%</td><td>99%</td></tr></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -241,4 +214,5 @@
     <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
     <script type="module" src="codac.js"></script>
+    <script type="module" src="charts.js"></script>
 </html>
