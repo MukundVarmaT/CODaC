@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>CODaC</title>
+        <meta name="description" content="CODaC: Controlling Objects, Dynamics and Cameras in Video Generation">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="codac.css">
+        <script src="data.js"></script>
+    </head>
+    <body>
+        <div class="container" id="main">
+            <div class="row">
+                <h2 class="col-md-12 text-center">
+                    CODaC: Controlling Objects, Dynamics and Cameras<br>in Video Generation <br>
+                    <!-- TODO venue (as <small>) -->
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <ul class="list-inline">
+                        <li><a href="https://mukundvarmat.github.io/">Mukund Varma T</a><sup>1</sup></li>
+                        <li><a href="https://alextrevithick.github.io/">Alex Trevithick</a><sup>2</sup></li>
+                        <li><a href="https://www.zhuliyuan.net/">Liyuan Zhu</a><sup>2,3</sup></li>
+                        <li><a href="https://research.nvidia.com/person/shalini-de-mello">Shalini De Mello</a><sup>2</sup></li>
+                        <li><a href="https://cseweb.ucsd.edu/~ravir/">Ravi Ramamoorthi</a><sup>1</sup></li>
+                        <br>
+                        <li><sup>1</sup>University of California San Diego</li>
+                        <li><sup>2</sup>NVIDIA</li>
+                        <li><sup>3</sup>Stanford University</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <ul class="list-inline links">
+                        <li>
+                            <a href="#"><!-- TODO arXiv link; then its first page as the icon -->
+                                <i class="fa fa-file-pdf-o"></i>
+                                <h4><strong>Paper</strong></h4>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/MukundVarmaT/CODaC">
+                                <image src="assets/icons/github.png" height="80px">
+                                <h4><strong>Code</strong></h4>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#"><!-- TODO dataset link -->
+                                <i class="fa fa-database"></i>
+                                <h4><strong>Dataset</strong></h4>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Hero: CODaC Director, drawing strokes in 3D and generating -->
+            <div class="row">
+                <div class="col-md-12">
+                    <video class="hero" autoplay muted loop playsinline preload="auto" poster="assets/hero/reel.jpg" src="assets/hero/reel.mp4"></video>
+                    <p class="hero-cap">
+                        Pick objects in an image, sketch where they go, shape the 3D strokes, set the camera trajectory, generate.
+                        The same interface inserts a new object into a video from a single reference image.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <center><h3>Abstract</h3></center>
+                    <p class="text-justify">
+                        <i>We present CODaC, a framework for video generation and editing with explicit 3D control over camera motion and the motion trajectories of objects. From a single image, a camera trajectory, and sparse 3D strokes for multiple objects, our method generates videos following the specified camera and object motion. Beyond controlling existing objects, we extend 3D stroke-based control to reference-guided video object insertion, where an object specified by a single reference image is synthesized into a given video along a specified 3D trajectory while preserving the surrounding scene. We also introduce CODaC-Video, a dataset of 100K videos with dense annotations of camera poses and 3D object trajectories. Experiments demonstrate that CODaC accurately follows user-specified camera and object trajectories, reducing 3D object trajectory error by 37% compared to prior methods. In a user study of reference-guided insertion, 94% of ratings confirm trajectory adherence and reference fidelity, and participants prefer CODaC over baselines in 99% of decisive comparisons.</i>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Results, task 1 -->
+            <div class="row"><div class="col-md-10 col-md-offset-1"><h2 class="bigsec">Results</h2></div></div>
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h4 class="sub">1. Camera and object motion control <span>&mdash; from a single image</span></h4>
+                    <div class="picker" id="pick-motion"></div>
+                    <div class="row">
+                        <div class="col-sm-6 tile"><div class="lab">Coarse 3D scene with 3D strokes and the camera trajectory</div><div class="viewer" id="view-motion"></div></div>
+                        <div class="col-sm-6 tile ours"><div class="lab ours">CODaC</div><div id="vid-motion"></div></div>
+                    </div>
+                    <p class="desc" id="desc-motion"></p>
+                </div>
+            </div>
+
+            <!-- Results, task 2 -->
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h4 class="sub">2. Reference-guided object insertion <span>&mdash; into an existing video</span></h4>
+                    <div class="picker" id="pick-ins"></div>
+                    <div class="row">
+                        <div class="col-sm-6 tile"><div class="lab">Coarse 3D scene with the reference image on its 3D trajectory</div><div class="viewer" id="view-ins"></div></div>
+                        <div class="col-sm-6 tile ours"><div class="lab ours">CODaC</div><div id="vid-ins"></div><div class="tog" id="tog-ins"><a data-k="ours" class="on">CODaC</a> &middot; <a data-k="input">input scene video</a></div></div>
+                    </div>
+                    <p class="desc" id="desc-ins"></p>
+                </div>
+            </div>
+
+            <!-- Comparisons: one tab per task; the 3D input above CODaC and one other method -->
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h2 class="bigsec">Comparisons</h2>
+                    <ul class="nav nav-tabs ptabs">
+                        <li class="active"><a href="#c-motion">Camera and object motion control</a></li>
+                        <li><a href="#c-ins">Reference-guided object insertion</a></li>
+                    </ul>
+                    <div class="tpane" id="c-motion">
+                        <p class="section-sub">Every method gets the same input image, camera trajectory and object trajectories.</p>
+                        <div class="picker" id="pick-cmp"></div>
+                        <div class="case-text" id="text-cmp"></div>
+                        <div class="controls"><span class="tabs" id="tabs-cmp"></span>
+                            <label><input type="checkbox" class="slow"> slow motion</label></div>
+                        <div class="row"><div class="col-sm-6 col-sm-offset-3 tile"><div class="lab">Coarse 3D scene with 3D strokes and the camera trajectory</div><div class="viewer" id="view-cmp"></div></div></div>
+                        <div class="row" id="case-cmp"></div>
+                    </div>
+                    <div class="tpane" id="c-ins" style="display:none">
+                        <p class="section-sub">PISCO gets keyframe boxes along the same 3D trajectory; CODaC gets only the reference image and the 3D trajectory.</p>
+                        <div class="picker" id="pick-icmp"></div>
+                        <div class="case-text" id="text-icmp"></div>
+                        <div class="controls">
+                            <label><input type="checkbox" class="slow"> slow motion</label></div>
+                        <div class="row"><div class="col-sm-6 col-sm-offset-3 tile"><div class="lab">Coarse 3D scene with the reference image on its 3D trajectory</div><div class="viewer" id="view-icmp"></div></div></div>
+                        <div class="row" id="case-icmp"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How it works: CODaC-Video examples, then one animation per task -->
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h2 class="bigsec">How it works</h2>
+                    <ul class="nav nav-tabs ptabs">
+                        <li class="active"><a href="#h-data">CODaC-Video dataset</a></li>
+                        <li><a href="#h-motion">Camera and object motion control</a></li>
+                        <li><a href="#h-ins">Reference-guided object insertion</a></li>
+                    </ul>
+                    <div class="tpane" id="h-data">
+                        <video class="hiw" autoplay muted loop playsinline preload="auto" poster="assets/hiw/dataset.jpg" src="assets/hiw/dataset.mp4"></video>
+                    </div>
+                    <div class="tpane" id="h-motion" style="display:none">
+                        <video class="hiw" muted loop playsinline preload="auto" poster="assets/hiw/motion.jpg" src="assets/hiw/motion.mp4"></video>
+                    </div>
+                    <div class="tpane" id="h-ins" style="display:none">
+                        <video class="hiw" muted loop playsinline preload="auto" poster="assets/hiw/insertion.jpg" src="assets/hiw/insertion.mp4"></video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Numbers -->
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h2 class="bigsec">Quantitative results</h2>
+                    <p class="qsum">In user studies, CODaC is preferred in 95% of decisive votes for <a href="#q-motion" class="qlink">motion control</a> and 99% against PISCO for
+                        <a href="#q-ins" class="qlink">insertion</a>.</p>
+                    <ul class="nav nav-tabs ptabs">
+                        <li class="active"><a href="#q-motion">Motion control</a></li>
+                        <li><a href="#q-ins">Insertion</a></li>
+                    </ul>
+                    <div class="tpane qpane" id="q-motion">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <table class="table table-condensed res">
+                                    <thead>
+                                        <tr><th rowspan="2">Method</th><th colspan="3">SAM3 and ViPE</th><th colspan="3">VGGT-Omega and CoTracker3</th><th rowspan="2">FVD&darr;</th></tr>
+                                        <tr><th>Rot&deg;&darr;</th><th>Trans%&darr;</th><th>Obj%&darr;</th><th>Rot&deg;&darr;</th><th>Trans%&darr;</th><th>Obj%&darr;</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>ATI</td><td>0.84</td><td>2.65</td><td>7.8</td><td>0.84</td><td>2.54</td><td>7.6</td><td>134</td></tr>
+                                        <tr><td>Wan-Move</td><td>1.10</td><td>3.01</td><td>9.1</td><td>0.98</td><td>2.76</td><td>8.8</td><td>127</td></tr>
+                                        <tr><td>VerseCrafter</td><td>0.62</td><td>1.86</td><td>10.9</td><td>0.52</td><td>1.81</td><td>10.1</td><td>172</td></tr>
+                                        <tr><td>SymphoMotion</td><td>0.60</td><td>4.08</td><td>14.3</td><td>0.61</td><td>3.93</td><td>12.2</td><td>167</td></tr>
+                                        <tr class="ours"><td>CODaC (Wan2.1-14B)</td><td>0.60</td><td>1.81</td><td>7.6</td><td>0.53</td><td>1.81</td><td>6.8</td><td>99</td></tr>
+                                        <tr class="ours"><td><b>CODaC (Cosmos3-Nano)</b></td><td><b>0.31</b></td><td><b>1.59</b></td><td><b>4.9</b></td><td><b>0.34</b></td><td><b>1.55</b></td><td><b>5.0</b></td><td><b>87</b></td></tr>
+                                    </tbody>
+                                </table>
+                                <div class="tcap">Camera and object trajectories recovered from the generated videos by two
+                                    independent pipelines, in metric scale (no alignment to the target).</div>
+                            </div>
+                            <div class="col-md-4">
+                                <table class="table table-condensed res">
+                                    <thead>
+                                        <tr><th rowspan="2">CODaC vs.</th><th colspan="3">User study</th></tr>
+                                        <tr><th>Path</th><th>Motion</th><th>Realism</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>ATI</td><td>97</td><td>96</td><td>93</td></tr>
+                                        <tr><td>Wan-Move</td><td>88</td><td>98</td><td>97</td></tr>
+                                        <tr><td>VerseCrafter</td><td>93</td><td>82</td><td>82</td></tr>
+                                        <tr><td>SymphoMotion</td><td>100</td><td>98</td><td>95</td></tr>
+                                        <tr class="ours"><td><b>Overall</b></td><td><b>95</b></td><td><b>95</b></td><td><b>94</b></td></tr>
+                                    </tbody>
+                                </table>
+                                <div class="tcap">% of non-tied votes preferring CODaC.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tpane qpane" id="q-ins" style="display:none">
+                        <div class="row">
+                            <div class="col-md-6 col-md-offset-3">
+                                <table class="table table-condensed res">
+                                    <thead>
+                                        <tr><th></th><th>Path</th><th>Ref. match</th><th>Realism</th><th>Preferred over PISCO</th></tr>
+                                    </thead>
+                                    <tbody><tr class="ours"><td>CODaC</td><td>99</td><td>100</td><td>95</td><td>99</td></tr></tbody>
+                                </table>
+                                <div class="tcap text-center">User study: % rated &ldquo;yes&rdquo; or &ldquo;partly&rdquo;, and % of non-tied votes preferring CODaC over PISCO.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <h3>Citation</h3>
+                    <pre class="bib"><!-- TODO BibTeX --></pre>
+                </div>
+            </div>
+        </div>
+    </body>
+    <footer class="container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <p class="text-center">
+                    This website is adapted from <a href="http://mgharbi.com/">Micha&euml;l Gharbi</a>.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+    <script type="module" src="codac.js"></script>
+</html>

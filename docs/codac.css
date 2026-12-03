@@ -1,0 +1,66 @@
+/* Additions on top of style.css (Lato, Bootstrap 3): sections, video tiles, case pickers, 3D viewers, tabs, tables. */
+body { background: #fff; color: #222; }
+#main { max-width: 1100px; }
+h3 { margin-top: 36px; }
+
+/* links under the title */
+.links li { margin: 0 14px; vertical-align: top; }
+.links .fa { font-size: 64px; color: #444; display: block; height: 80px; line-height: 80px; }
+.links h4 { margin-top: 6px; }
+
+/* hero: the Director reel */
+video.hero { width: 100%; display: block; border: 1px solid #bbb; background: #111; margin-top: 6px; }
+.hero-cap { text-align: center; color: #555; font-size: 15px; margin: 8px 0 0; }
+
+/* sections */
+h2.bigsec { font-size: 28px; font-weight: 700; text-align: left; border-bottom: 2px solid #222; padding-bottom: 6px; margin: 54px 0 6px; }
+h4.sub { font-size: 19px; font-weight: 700; margin: 26px 0 4px; }
+h4.sub span { font-weight: 400; color: #666; }
+.section-sub { color: #666; margin: -6px 0 14px; }
+
+/* video tiles */
+.tile { margin-bottom: 10px; }
+.tile .lab { font-size: 14px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .lab.ours { font-weight: 700; color: #1a7f3c; }
+.tile video { width: 100%; display: block; border: 1px solid #ccc; background: #f4f4f4; }
+.tile.ours video, #vid-motion video, #vid-ins video { width: 100%; display: block; border: 2px solid #1a7f3c; }
+
+/* case pickers and per-case text */
+.picker { margin: 6px 0 14px; text-align: center; }
+.picker img { width: 104px; height: 60px; object-fit: cover; margin: 3px; border: 2px solid transparent; opacity: 0.7; cursor: pointer; }
+.picker img:hover { opacity: 1; }
+.picker img.on { border-color: #1772d0; opacity: 1; }
+.desc { font-size: 16px; margin: 4px 0 2px; }
+.case-text { font-size: 14px; color: #444; margin: 2px 0 10px; }
+.cam { color: #777; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 5px; border: 1px solid rgba(0,0,0,0.25); }
+.ref-inline { height: 40px; vertical-align: middle; margin-right: 4px; }
+.controls { font-size: 13px; color: #555; text-align: right; margin-bottom: 4px; }
+.controls label { font-weight: normal; cursor: pointer; margin-left: 12px; }
+.tabs { float: left; font-size: 14px; color: #555; }
+.tog { font-size: 13px; margin-top: 4px; text-align: right; }
+.tog a, .tabs a { cursor: pointer; color: #1772d0; }
+.tog a.on, .tabs a.on { color: #222; font-weight: 700; text-decoration: none; cursor: default; }
+
+/* 3D stroke viewer (same frame as the videos), with a drag hint */
+.viewer { width: 100%; aspect-ratio: 832 / 480; border: 1px solid #ccc; cursor: grab; position: relative; }
+.viewer:active { cursor: grabbing; }
+.viewer canvas { width: 100% !important; height: 100% !important; display: block; }
+.viewer::after { content: "drag to orbit \00b7 scroll to zoom"; position: absolute; right: 6px; bottom: 3px; font-size: 11px; color: #999; pointer-events: none; }
+.viewer .hand { position: absolute; left: calc(50% - 8px); top: calc(50% - 6px); pointer-events: none; opacity: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
+
+/* tabs (comparisons, how it works, quantitative results) */
+.ptabs { margin: 14px 0 12px; }
+.ptabs > li > a { color: #555; padding: 6px 14px; font-size: 16px; }
+.ptabs > li.active > a, .ptabs > li.active > a:hover { color: #222; font-weight: 700; }
+video.hiw { width: 100%; display: block; background: #fff; }
+
+/* quantitative results */
+.qsum { font-size: 16px; margin: 10px 0 14px; }
+table.res { margin: 8px auto 4px; font-size: 13px; }
+table.res th, table.res td { text-align: center; padding: 4px 6px !important; white-space: nowrap; }
+table.res td:first-child, table.res th:first-child { text-align: left; }
+table.res tr.ours td { background: #f1f8f3; }
+.tcap { font-size: 13px; color: #555; margin-bottom: 18px; text-align: center; }
+
+pre.bib { font-size: 12px; background: #f7f7f7; white-space: pre-wrap; word-break: normal; }
