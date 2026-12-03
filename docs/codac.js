@@ -123,3 +123,8 @@ document.querySelectorAll(".ptabs a, a.qlink").forEach(a => a.addEventListener("
   e.preventDefault(); a.blur(); const tabs = openTab(a.getAttribute("href").slice(1));
   if (a.classList.contains("qlink")) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
+
+// ---- hero reel: the caption's timestamps jump to that part of the video
+document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", () => {
+  const v = $("hero"); v.currentTime = +a.dataset.t; v.play().catch(() => {});
+}));

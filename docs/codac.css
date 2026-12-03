@@ -9,8 +9,9 @@ h3 { margin-top: 36px; }
 .links h4 { margin-top: 6px; }
 
 /* hero: the Director reel */
-video.hero { width: 100%; display: block; border: 1px solid #bbb; background: #111; margin-top: 6px; }
-.hero-cap { text-align: center; color: #555; font-size: 15px; margin: 8px 0 0; }
+video.hero { width: 100%; display: block; border: 1px solid #bbb; background: #111; margin-top: 18px; }
+.hero-cap { text-align: center; color: #444; font-size: 16px; margin: 10px 0 0; }
+.hero-cap a.seek { cursor: pointer; }
 
 /* sections */
 h2.bigsec { font-size: 28px; font-weight: 700; text-align: left; border-bottom: 2px solid #222; padding-bottom: 6px; margin: 54px 0 6px; }
