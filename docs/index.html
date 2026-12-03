@@ -64,10 +64,10 @@
             <div class="row">
                 <div class="col-md-12">
                     <video class="hero" id="hero" autoplay muted loop playsinline preload="auto" poster="assets/hero/reel.jpg" src="assets/hero/reel.mp4"></video>
+                    <div class="scrub" id="hero-scrub" data-chapters='[[0.0, "Input image", 1], [2.5, "Select the horse", 1], [3.5, "Sketch the leap", 1], [6.17, "Shape it in 3D", 1], [7.92, "Place the landing", 1], [10.17, "Camera path", 1], [12.92, "3D condition", 1], [16.25, "Generate", 1], [17.65, "Result", 1], [22.65, "Input video", 2], [26.95, "Pick a reference", 2], [29.05, "Place and sketch", 2], [31.58, "Shape it in 3D", 2], [36.72, "3D condition", 2], [40.56, "Result", 2]]'></div>   <!-- [start s, label, task]: printed by scripts/build_reel.py -->
                     <p class="hero-cap">
-                        Pick objects in an image, sketch where they go, shape the 3D strokes, set the camera trajectory, generate
-                        (<a class="seek" data-t="0">0:00</a>). The same interface inserts a new object into a video from a single
-                        reference image (<a class="seek" data-t="28.95">0:29</a>).
+                        Pick objects in an image, sketch where they go, shape the 3D strokes, set the camera trajectory, generate.
+                        The same interface inserts a new object into a video from a single reference image.
                     </p>
                 </div>
             </div>
@@ -120,19 +120,19 @@
                         <p class="section-sub">Every method gets the same input image, camera trajectory and object trajectories.</p>
                         <div class="picker" id="pick-cmp"></div>
                         <div class="case-text" id="text-cmp"></div>
+                        <div class="row"><div class="col-sm-6 col-sm-offset-3 tile"><div class="lab">Coarse 3D scene with 3D strokes and the camera trajectory</div><div class="viewer" id="view-cmp"></div></div></div>
                         <div class="controls"><span class="tabs" id="tabs-cmp"></span>
                             <label><input type="checkbox" class="slow"> slow motion</label></div>
-                        <div class="row"><div class="col-sm-6 col-sm-offset-3 tile"><div class="lab">Coarse 3D scene with 3D strokes and the camera trajectory</div><div class="viewer" id="view-cmp"></div></div></div>
                         <div class="row" id="case-cmp"></div>
                     </div>
                     <div class="tpane" id="c-ins" style="display:none">
                         <p class="section-sub">PISCO gets keyframe boxes along the same 3D trajectory; CODaC gets only the reference image and the 3D trajectory.</p>
                         <div class="picker" id="pick-icmp"></div>
                         <div class="case-text" id="text-icmp"></div>
-                        <div class="controls">
-                            <label><input type="checkbox" class="slow"> slow motion</label></div>
                         <div class="row"><div class="col-sm-6 col-sm-offset-3 tile"><div class="lab">Coarse 3D scene with the reference image on its 3D trajectory</div><div class="viewer" id="view-icmp"></div></div></div>
-                        <div class="row" id="case-icmp"></div>
+                                                <div class="controls">
+                            <label><input type="checkbox" class="slow"> slow motion</label></div>
+<div class="row" id="case-icmp"></div>
                     </div>
                 </div>
             </div>
@@ -151,9 +151,11 @@
                     </div>
                     <div class="tpane" id="h-motion" style="display:none">
                         <video class="hiw" muted loop playsinline preload="auto" poster="assets/hiw/motion.jpg" src="assets/hiw/motion.mp4"></video>
+                        <div class="steps" data-steps="0|Prepare the inputs;5.9|Encode each input;10.2|Concatenate the clean visual tokens;12.0|Add the spatial prompts;16.0|Denoise;19.3|Decode to frames"></div>   <!-- step starts (s): scripts/hiw_anim2.py timeline -->
                     </div>
                     <div class="tpane" id="h-ins" style="display:none">
                         <video class="hiw" muted loop playsinline preload="auto" poster="assets/hiw/insertion.jpg" src="assets/hiw/insertion.mp4"></video>
+                        <div class="steps" data-steps="0|Prepare the inputs;6.5|Encode each input;10.8|Concatenate the clean visual tokens;12.6|Add the spatial prompts;16.6|Denoise;19.9|Decode to frames"></div>   <!-- step starts (s): scripts/hiw_anim2.py timeline -->
                     </div>
                 </div>
             </div>

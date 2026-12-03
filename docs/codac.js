@@ -124,7 +124,62 @@ document.querySelectorAll(".ptabs a, a.qlink").forEach(a => a.addEventListener("
   if (a.classList.contains("qlink")) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
 
-// ---- hero reel: the caption's timestamps jump to that part of the video
-document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", () => {
-  const v = $("hero"); v.currentTime = +a.dataset.t; v.play().catch(() => {});
-}));
+// ---- hero reel: a chapter timeline like a video player's (segments per step, hover for the name, click or drag to scrub)
+(() => {
+  const v = $("hero"), box = $("hero-scrub"), ch = JSON.parse(box.dataset.chapters);
+  const TASK = { 1: "Camera and object motion control", 2: "Reference-guided object insertion" };
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const tasks = [...new Set(ch.map(c => c[2]))];
+  box.innerHTML = `<div class="tasks">${tasks.map(k => `<a data-k="${k}">${TASK[k]}</a>`).join("")}</div><div class="track">${ch.map((c, i) => `<div class="seg${i && ch[i - 1][2] !== c[2] ? " task" : ""}"><div class="played"></div></div>`).join("")}
+    <div class="knob"></div><div class="tipx"></div></div>
+    <div class="info"><a class="pp"></a><span class="time"></span><span class="chap"></span></div>`;
+  const track = box.querySelector(".track"), segs = [...box.querySelectorAll(".seg")], knob = box.querySelector(".knob"), tipx = box.querySelector(".tipx");
+  const end = i => (ch[i + 1] ? ch[i + 1][0] : v.duration || ch[ch.length - 1][0] + 6);
+  const tlinks = [...box.querySelectorAll(".tasks a")], tstart = k => ch.find(c => c[2] === k)[0];
+  const layout = () => {
+    segs.forEach((s, i) => { s.style.flexGrow = end(i) - ch[i][0]; });
+    tlinks.forEach(a => { const k = +a.dataset.k, i0 = ch.findIndex(c => c[2] === k), i1 = ch.map(c => c[2]).lastIndexOf(k); a.style.flexGrow = end(i1) - ch[i0][0]; });
+  };
+  tlinks.forEach(a => { a.onclick = () => { v.currentTime = tstart(+a.dataset.k); v.play().catch(() => {}); }; });
+  layout(); v.addEventListener("loadedmetadata", layout);
+  const timeAt = x => {                                                // x (px in the track) -> seconds, through the segments
+    for (let i = 0; i < segs.length; i++) {
+      const r = segs[i].getBoundingClientRect();
+      if (x <= r.right || i === segs.length - 1) return ch[i][0] + Math.max(0, Math.min(1, (x - r.left) / r.width)) * (end(i) - ch[i][0]);
+    }
+  };
+  const chapterAt = t => { let i = 0; ch.forEach((c, k) => { if (t >= c[0]) i = k; }); return i; };
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); v.currentTime = timeAt(e.clientX); });
+  track.addEventListener("pointermove", e => {
+    const t = timeAt(e.clientX), i = chapterAt(t), r = track.getBoundingClientRect();
+    tipx.textContent = `${ch[i][1]} \u00b7 ${fmt(t)}`; tipx.style.left = Math.max(0, Math.min(r.width, e.clientX - r.left)) + "px";
+    if (drag) v.currentTime = t;
+  });
+  track.addEventListener("pointerup", () => { drag = false; });
+  box.querySelector(".pp").onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+  const tick = () => {
+    const t = v.currentTime, i = chapterAt(t);
+    segs.forEach((s, k) => { s.firstChild.style.width = Math.max(0, Math.min(1, (t - ch[k][0]) / (end(k) - ch[k][0]))) * 100 + "%"; });
+    const r = segs[i].getBoundingClientRect(), tr = track.getBoundingClientRect();
+    knob.style.left = r.left - tr.left + r.width * Math.min(1, (t - ch[i][0]) / (end(i) - ch[i][0])) + "px";
+    box.querySelector(".time").textContent = `${fmt(t)} / ${fmt(v.duration || 0)}`;
+    box.querySelector(".chap").textContent = ch[i][1];
+    tlinks.forEach(a => a.classList.toggle("on", +a.dataset.k === ch[i][2]));
+    box.querySelector(".pp").textContent = v.paused ? "\u25b6" : "\u275a\u275a";
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
+// ---- how it works (motion, insertion): the animation plays on its own; "next" / "previous" jump to the next / previous step
+document.querySelectorAll(".steps").forEach(box => {
+  const v = box.previousElementSibling, steps = box.dataset.steps.split(";").map(x => x.split("|")), ts = steps.map(x => +x[0]);
+  box.innerHTML = `<a class="prev">&lsaquo; previous</a><span class="now"></span><a class="next">next &rsaquo;</a>`;
+  const at = () => { let i = 0; ts.forEach((t, k) => { if (v.currentTime >= t) i = k; }); return i; };
+  const go = i => { v.currentTime = ts[(i + ts.length) % ts.length]; v.play().catch(() => {}); };
+  box.querySelector(".prev").onclick = () => go(v.currentTime - ts[at()] > 1.5 ? at() : at() - 1);   // like a music player
+  box.querySelector(".next").onclick = () => go(at() + 1);
+  const tick = () => { const i = at(); box.querySelector(".now").textContent = `Step ${i + 1} of ${ts.length}: ${steps[i][1]}`; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+});

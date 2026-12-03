@@ -11,7 +11,25 @@ h3 { margin-top: 36px; }
 /* hero: the Director reel */
 video.hero { width: 100%; display: block; border: 1px solid #bbb; background: #111; margin-top: 18px; }
 .hero-cap { text-align: center; color: #444; font-size: 16px; margin: 10px 0 0; }
-.hero-cap a.seek { cursor: pointer; }
+
+/* hero timeline: chapter segments as in a video player; hover shows the chapter, click or drag to scrub */
+.scrub { margin-top: 8px; user-select: none; }
+.scrub .tasks { display: flex; gap: 6px; font-size: 15px; margin-bottom: -2px; }
+.scrub .tasks a { flex: 1 1 0; color: #999; cursor: pointer; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scrub .tasks a:hover { color: #333; }
+.scrub .tasks a.on { color: #222; font-weight: 700; }
+.scrub .track { position: relative; display: flex; gap: 2px; padding: 6px 0; cursor: pointer; touch-action: none; }
+.scrub .seg { flex: 1 1 0; height: 4px; background: #dcdcdc; transition: height 0.1s; align-self: center; }
+.scrub .seg.task { margin-left: 6px; }
+.scrub .track:hover .seg { height: 7px; }
+.scrub .played { height: 100%; width: 0; background: #333; }
+.scrub .knob { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 6px; background: #333; opacity: 0; transition: opacity 0.1s; pointer-events: none; }
+.scrub .track:hover .knob { opacity: 1; }
+.scrub .tipx { position: absolute; bottom: 20px; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; font-size: 13px; padding: 2px 7px; border-radius: 3px; white-space: nowrap; display: none; pointer-events: none; }
+.scrub .track:hover .tipx { display: block; }
+.scrub .info { font-size: 14px; color: #444; display: flex; align-items: center; gap: 12px; }
+.scrub .pp { cursor: pointer; color: #333; text-decoration: none; width: 18px; font-size: 13px; }
+.scrub .time { color: #777; font-variant-numeric: tabular-nums; }
 
 /* sections */
 h2.bigsec { font-size: 28px; font-weight: 700; text-align: left; border-bottom: 2px solid #222; padding-bottom: 6px; margin: 54px 0 6px; }
@@ -36,7 +54,7 @@ h4.sub span { font-weight: 400; color: #666; }
 .cam { color: #777; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 5px; border: 1px solid rgba(0,0,0,0.25); }
 .ref-inline { height: 40px; vertical-align: middle; margin-right: 4px; }
-.controls { font-size: 13px; color: #555; text-align: right; margin-bottom: 4px; }
+.controls { font-size: 14px; color: #555; text-align: right; margin: 6px 0 6px; overflow: hidden; }
 .controls label { font-weight: normal; cursor: pointer; margin-left: 12px; }
 .tabs { float: left; font-size: 14px; color: #555; }
 .tog { font-size: 13px; margin-top: 4px; text-align: right; }
@@ -55,6 +73,9 @@ h4.sub span { font-weight: 400; color: #666; }
 .ptabs > li > a { color: #555; padding: 6px 14px; font-size: 16px; }
 .ptabs > li.active > a, .ptabs > li.active > a:hover { color: #222; font-weight: 700; }
 video.hiw { width: 100%; display: block; background: #fff; }
+.steps { text-align: center; font-size: 15px; color: #444; margin: 8px 0 4px; }
+.steps a { cursor: pointer; margin: 0 10px; }
+.steps .now { display: inline-block; min-width: 330px; }
 
 /* quantitative results */
 .qsum { font-size: 16px; margin: 10px 0 14px; }
