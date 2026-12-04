@@ -124,9 +124,9 @@ document.querySelectorAll(".ptabs a, a.qlink").forEach(a => a.addEventListener("
   if (a.classList.contains("qlink")) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
 
-// ---- hero reel: a chapter timeline like a video player's (segments per step, hover for the name, click or drag to scrub)
+// ---- Director reel (Interface section; plays while on screen): a chapter timeline like a video player's (segments per step, hover for the name, click or drag to scrub)
 (() => {
-  const v = $("hero"), box = $("hero-scrub"), ch = JSON.parse(box.dataset.chapters);
+  const v = $("reel"), box = $("reel-scrub"), ch = JSON.parse(box.dataset.chapters);
   const TASK = { 1: "Camera and object motion control", 2: "Reference-guided object insertion" };
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const tasks = [...new Set(ch.map(c => c[2]))];
@@ -157,7 +157,9 @@ document.querySelectorAll(".ptabs a, a.qlink").forEach(a => a.addEventListener("
     if (drag) v.currentTime = t;
   });
   track.addEventListener("pointerup", () => { drag = false; });
-  box.querySelector(".pp").onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+  let held = false;                                                    // the viewer paused it: don't resume on scroll
+  box.querySelector(".pp").onclick = () => { held = !v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!held) v.play().catch(() => {}); }, { threshold: 0.5 }).observe(v);
   const tick = () => {
     const t = v.currentTime, i = chapterAt(t);
     segs.forEach((s, k) => { s.firstChild.style.width = Math.max(0, Math.min(1, (t - ch[k][0]) / (end(k) - ch[k][0]))) * 100 + "%"; });
